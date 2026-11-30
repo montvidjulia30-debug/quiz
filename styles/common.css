@@ -98,6 +98,32 @@ a.button{
     border: 1px solid #bebeea;
 }
 
+
+
+.test-question-title{
+    font-size: 36px;
+    color: #333333;
+    font-family: "Museo Sans Cyr Bold", sans-serif
+}
+
+.test-question-title span{
+    color: #6933DC;
+}
+
+.test-question-options{
+    margin-top: 58px;
+    min-height: 344px;
+}
+
+.test-question-option{
+    font-size: 20px;
+    margin-bottom: 20px;
+    display: flex;
+}
+
+.test-question-option label{
+    cursor: pointer;
+}
 input[type="radio"]{
     appearance: none;
     -webkit-appearance: none;

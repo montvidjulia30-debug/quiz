@@ -24,6 +24,7 @@
         },
 
         processQuizzes(){
+            const that = this;
             const choiceOptionsElement = document.getElementById ('choice-options');
             if(this.quizzes && this.quizzes.length > 0){
                 this.quizzes.forEach(quiz =>{

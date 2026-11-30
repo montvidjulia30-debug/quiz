@@ -49,10 +49,10 @@
             this.prevButtonElement.onclick =this.move.bind(this, 'prev');
 
 
-            this.prepareprogressBar()
+            this.prepareProgressBar()
             this.showQuestion();
 
-            const timerElement = document.getElementById({ elementId: 'timer' });
+            const timerElement = document.getElementById('timer');
             let seconds = 59;
 
             const interval = setInterval(function () {
@@ -62,21 +62,21 @@
                     clearInterval(interval);
                     this.complete();
                 }
-            }.bind(this), timeout: 1000);
+            }.bind(this), 1000);
         },
 
 
         prepareProgressBar() {
             for (let i = 0; i < this.quiz.questions.length; i++) {
-                const itemElement = document.createElement({tagName: 'div'});
-                itemElement.className = 'test-progress-bar-item ' + (i === 0 ? 'active' : '');
+                const itemElement = document.createElement('div');
+                itemElement.className = 'test-progress-item' + (i === 0 ? ' active' : '');
 
-                const itemCircleElement = document.createElement({tagName: 'div'});
-                itemCircleElement.className = 'test-progress-bar-item-circle';
+                const itemCircleElement = document.createElement('div');
+                itemCircleElement.className = 'test-progress-item-circle';
 
-                const itemTextElement = document.createElement({tagName: 'div'});
-                itemTextElement.className = 'test-progress-bar-item-text';
-                itemTextElement.innerText = 'Bonpoc ' + (i + 1);
+                const itemTextElement = document.createElement('div');
+                itemTextElement.className = 'test-progress-item-text';
+                itemTextElement.innerText = 'Вопрос ' + (i + 1);
 
                 itemElement.appendChild(itemCircleElement);
                 itemElement.appendChild(itemTextElement);
@@ -84,7 +84,6 @@
                 this.progressBarElement.appendChild(itemElement);
             }
         },
-
 
 
         showQuestion() {
@@ -105,6 +104,7 @@
                 inputElement.setAttribute('type', 'radio');
                 inputElement.setAttribute('name', 'answer');
                 inputElement.setAttribute('value', answer.id);
+                console.log('Создан radio:', answer.id, inputElement.value);
                 if(chosenOption && chosenOption.chosenAnswerId === answer.id){
                     inputElement.setAttribute('checked', 'checked');
                 }
@@ -155,6 +155,9 @@
             const chosenAnswer = Array.from(document.getElementsByClassName('option-answer'))
                 .find(element => element.checked);
 
+            console.log('Выбранный элемент:', chosenAnswer);
+            console.log('Его value:', chosenAnswer && chosenAnswer.value);
+
             let chosenAnswerId = null;
             if (chosenAnswer && chosenAnswer.value) {
                 chosenAnswerId = Number(chosenAnswer.value);
@@ -186,15 +189,15 @@
                 return;
             }
 
-            Array.from(this.progressBarElement.children).forEach((item: Element, index: number) => {
-                const currentItemIndex = index + 1;
-                item.classList.remove('complete');
-                item.classList.remove('active');
+            Array.from(this.progressBarElement.children).forEach((Element, number) => {
+                const currentItemIndex = number + 1;
+                Element.classList.remove('complete');
+                Element.classList.remove('active');
 
                 if (currentItemIndex === this.currentQuestionIndex) {
-                    item.classList.add('active');
+                    Element.classList.add('active');
                 } else if (currentItemIndex < this.currentQuestionIndex) {
-                    item.classList.add('complete');
+                    Element.classList.add('complete');
                 }
             });
 
@@ -209,9 +212,9 @@
             const email = url.searchParams.get('email');
 
             const xhr = new XMLHttpRequest();
-            xhr.open(method: 'POST', url: 'https://testologia.ru/pass-quiz?id=' + id, async: false);
-            xhr.setRequestHeader(name: 'Content-Type', value: 'application/json;charset=UTF-8');
-            xhr.send(JSON.stringify(value: {
+            xhr.open('POST', 'https://testologia.ru/pass-quiz?id=' + id, false);
+            xhr.setRequestHeader('Content-Type', 'application/json;charset=UTF-8');
+            xhr.send(JSON.stringify( {
                     name: name,
                     lastName: lastName,
                     email: email,
@@ -228,7 +231,8 @@
 
                 if (result) {
                     console.log(result);
-                    location.href = 'result.html?score=' + result.score + '&total=' + result.total;
+                    localStorage.setItem('userResult', JSON.stringify(this.userResult));
+                    location.href = 'result.html?score=' + result.score + '&total=' + result.total + '&id=' + id;
                 }
             } else {
                 location.href = 'index.html';

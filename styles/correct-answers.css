@@ -1,0 +1,65 @@
+.pre-title{
+
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-decoration: none;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    margin-top: 20px;
+    padding-right: 15px;
+}
+
+.pre-title a {
+    text-decoration: none;
+}
+
+.pre-title a:hover {
+    text-decoration: underline;
+}
+
+h1{
+    font-family: "Museo Sans Cyr Bold";
+    font-size:54px;
+    margin-top: 60px;
+    margin-bottom: 60px;
+
+}
+
+h1 span{
+    color: #6933DC;
+}
+
+.test-question{
+    margin-bottom: 60px;
+}
+
+.test-question-options {
+    margin-top: 58px;
+    min-height: auto;
+}
+
+.test-question-option.correct {
+    color: green;
+}
+
+.test-question-option.incorrect {
+    color: red;
+}
+
+.test-question-option.correct input[type="radio"] {
+    border-color: green;
+}
+
+.test-question-option.correct input[type="radio"]::before {
+    box-shadow: inset 10px 10px green;
+}
+
+.test-question-option.incorrect input[type="radio"] {
+    border-color: red;
+}
+
+.test-question-option.incorrect input[type="radio"]::before {
+    box-shadow: inset 10px 10px red;
+}
