@@ -1,8 +1,8 @@
-(function () {
-    const Form = {
-        agreeElement:null,
-        processElement: null,
-        fields: [
+export class Form {
+    constructor() {
+        this.agreeElement = null;
+         this.processElement = null;
+            this.fields= [
             {
                 name: 'name',
                 id: 'name',
@@ -24,29 +24,32 @@
                 regex: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
                 valid: false,
             },
-        ],
+        ]
 
-        init() {
-            const that = this;
+        const that = this;
 
-            this.fields.forEach(item => {
-                item.element = document.getElementById(item.id);
+        this.fields.forEach(item => {
+            item.element = document.getElementById(item.id);
 
-                item.element.onchange = function () {
-                    that.validateField.call(that, item, this);
-                };
-            });
-
-            this.processElement = document.getElementById('process');
-            this.processElement.onclick = function () {
-                that.processForm();
-            }
-
-            this.agreeElement = document.getElementById('agree');
-            this.agreeElement.onchange = function () {
-                that.validateForm();
+            item.element.onchange = function () {
+                that.validateField.call(that, item, this);
             };
-        },
+        });
+
+        this.processElement = document.getElementById('process');
+        this.processElement.onclick = function () {
+            that.processForm();
+        }
+
+        this.agreeElement = document.getElementById('agree');
+        this.agreeElement.onchange = function () {
+            that.validateForm();
+        };
+
+
+    }
+
+
 
         validateField(field, element) {
             if (!element.value || !element.value.match(field.regex)) {
@@ -58,7 +61,7 @@
             }
 
             this.validateForm();
-        },
+        }
 
         validateForm() {
            const validForm = this.fields.every(item => item.valid);
@@ -69,7 +72,7 @@
                this.processElement.setAttribute('disable', 'disabled');
            }
            return isValid;
-        },
+        }
 
         processForm() {
             if (this.validateForm()) {
@@ -81,8 +84,6 @@
 
                 location.href='choice.html' + paramString;
             }
-        },
-    };
+        }
+    }
 
-    Form.init();
-})();

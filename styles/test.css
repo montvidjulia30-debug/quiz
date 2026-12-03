@@ -34,7 +34,7 @@ font-size: 17px;
 }
 
 .test-time-clock{
-    background-image: url("../images/alarm-clock.png");
+    background-image: url("static/images/alarm-clock.png");
     background-size: cover;
     background-position: center;
     width: 27px;

@@ -23,7 +23,7 @@
 }
 
 .result-score {
-    background-image: url("../images/result-image.png");
+    background-image: url("static/images/result-image.png");
     background-size: cover;
     background-position:center;
     width: 480px;
@@ -33,4 +33,5 @@
     justify-content: center;
     font-size: 158px;
     color: #ffffff;
+    margin-bottom: 30px;
 }

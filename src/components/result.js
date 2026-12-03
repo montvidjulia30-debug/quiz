@@ -1,6 +1,5 @@
-(function () {
-    const Result = {
-        init() {
+export class Result  {
+        constructor() {
             const url = new URL(location.href);
             const id = url.searchParams.get('id');
 
@@ -9,7 +8,5 @@
 
             document.getElementById('correct-answers').href = 'Correct-answers.html?id=' + id;
         }
-    };
-
-    Result.init();
-})();
+    
+}

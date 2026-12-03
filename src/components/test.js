@@ -1,40 +1,44 @@
-(function (){
-    const Test ={
-        progressBarElement: null,
-        nextButtonElement: null,
-        passButtonElement: null,
-        prevButtonElement: null,
-        questionTitleElement: null,
-        optionsElement: null,
-        quiz: null,
-        currentQuestionIndex: 1,
-        userResult: [],
-        init(){
-            checkUserData();
-            const url = new URL(location.href);
-            const testId =url.searchParams.get('id');
-            if(testId){
-                const xhr = new XMLHttpRequest();
+export class Test {
 
-                xhr.open('GET', 'https://testologia.ru/get-quiz?id=' + testId, false);
-                xhr.send();
+    constructor() {
+        this.progressBarElement = null;
+         this.nextButtonElement = null;
+            this.passButtonElement = null;
+            this.prevButtonElement = null;
+            this.questionTitleElement = null;
+            this.optionsElement = null;
+            this.quiz = null;
+            this.currentQuestionIndex = 1;
+            this.userResult = []
 
-                if (xhr.status === 200 && xhr.responseText) {
-                    try {
-                        this.quiz = JSON.parse(xhr.responseText);
-                    } catch (e) {
-                        location.href = 'index.html';
-                    }
-                    this.startQuiz();
-                } else {
+        checkUserData();
+        const url = new URL(location.href);
+        const testId =url.searchParams.get('id');
+        if(testId){
+            const xhr = new XMLHttpRequest();
+
+            xhr.open('GET', 'https://testologia.ru/get-quiz?id=' + testId, false);
+            xhr.send();
+
+            if (xhr.status === 200 && xhr.responseText) {
+                try {
+                    this.quiz = JSON.parse(xhr.responseText);
+                } catch (e) {
                     location.href = 'index.html';
                 }
-
+                this.startQuiz();
             } else {
                 location.href = 'index.html';
             }
 
-        },
+        } else {
+            location.href = 'index.html';
+        }
+
+
+    }
+
+
         startQuiz(){
             console.log(this.quiz);
             this.progressBarElement = document.getElementById('progress-bar');
@@ -63,7 +67,7 @@
                     this.complete();
                 }
             }.bind(this), 1000);
-        },
+        }
 
 
         prepareProgressBar() {
@@ -83,7 +87,7 @@
 
                 this.progressBarElement.appendChild(itemElement);
             }
-        },
+        }
 
 
         showQuestion() {
@@ -104,7 +108,7 @@
                 inputElement.setAttribute('type', 'radio');
                 inputElement.setAttribute('name', 'answer');
                 inputElement.setAttribute('value', answer.id);
-                console.log('Создан radio:', answer.id, inputElement.value);
+
                 if(chosenOption && chosenOption.chosenAnswerId === answer.id){
                     inputElement.setAttribute('checked', 'checked');
                 }
@@ -143,11 +147,11 @@
             }else{
                 this.prevButtonElement.setAttribute('disabled', 'disabled');
             }
-        },
+        }
 
         chooseAnswer(){
             this.nextButtonElement.removeAttribute('disabled');
-        },
+        }
         move(action){
 
             const activeQuestion = this.quiz.questions[this.currentQuestionIndex - 1];
@@ -155,8 +159,7 @@
             const chosenAnswer = Array.from(document.getElementsByClassName('option-answer'))
                 .find(element => element.checked);
 
-            console.log('Выбранный элемент:', chosenAnswer);
-            console.log('Его value:', chosenAnswer && chosenAnswer.value);
+
 
             let chosenAnswerId = null;
             if (chosenAnswer && chosenAnswer.value) {
@@ -176,7 +179,7 @@
                 });
             }
 
-            console.log(this.userResult);
+
 
             if(action === 'next' || action === 'pass'){
                 this.currentQuestionIndex++;
@@ -202,7 +205,7 @@
             });
 
             this.showQuestion();
-        },
+        }
 
         complete() {
             const url = new URL(location.href);
@@ -230,7 +233,7 @@
                 }
 
                 if (result) {
-                    console.log(result);
+
                     localStorage.setItem('userResult', JSON.stringify(this.userResult));
                     location.href = 'result.html?score=' + result.score + '&total=' + result.total + '&id=' + id;
                 }
@@ -240,5 +243,3 @@
         }
 
     }
-Test.init();
-})();

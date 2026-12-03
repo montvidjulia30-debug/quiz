@@ -9,10 +9,10 @@ a{
 }
 
 @font-face {
-    src: url("../fonts/museosanscyrl-500.ttf");
+    src: url("static/fonts/museosanscyrl-500.ttf");
     font-family: "Museo Sans Cyr";
 
-    src: url("../fonts/museosanscyrl-700.ttf");
+    src: url("static/fonts/museosanscyrl-700.ttf");
     font-family: "Museo Sans Cyr Bold";
 }
 
