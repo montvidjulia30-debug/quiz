@@ -1,12 +1,10 @@
-export class Result  {
-        constructor() {
-            const url = new URL(location.href);
-            const id = url.searchParams.get('id');
+import {UrlManager} from "../utils/url-manager.js";
 
-            document.getElementById('result-score').innerText =
-                url.searchParams.get('score') + '/' + url.searchParams.get('total');
+export class Result {
+    constructor() {
+        this.routeParams = UrlManager.getQueryParams();
 
-            document.getElementById('correct-answers').href = 'Correct-answers.html?id=' + id;
-        }
-    
+        document.getElementById('result-score').innerText =
+            this.routeParams.score + '/' + this.routeParams.total;
+    }
 }

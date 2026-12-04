@@ -1,9 +1,9 @@
-import {Router} from "./router";
+import {Router} from "./router.js";
 
 class App {
     constructor() {
         this.router = new Router();
-        window.addEventListener('popstate', this.handleRouteChanging.bind(this));
+        window.addEventListener('DOMContentLoaded', this.handleRouteChanging.bind(this));
         window.addEventListener('popstate', this.handleRouteChanging.bind(this));
 
     }

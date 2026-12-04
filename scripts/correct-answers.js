@@ -22,7 +22,7 @@
                 try {
                     this.quiz = JSON.parse(xhr.responseText);
                 } catch (e) {
-                    location.href = 'index.html';
+                    location.href = '#/';
                     return;
                 }
 
@@ -39,7 +39,7 @@
 
                 this.showQuestions();
             } else {
-                location.href = 'index.html';
+                location.href = '#/';
             }
         },
 

@@ -1,8 +1,11 @@
+import {UrlManager} from "../utils/url-manager.js";
+
 export class Choice {
 
     constructor() {
         this.quizzes = [];
-        checkUserData();
+        this.routeParams = UrlManager.getQueryParams();
+        UrlManager.checkUserData(this.routeParams);
 
         const xhr = new XMLHttpRequest();
 
@@ -14,10 +17,12 @@ export class Choice {
             try {
                 this.quizzes = JSON.parse(xhr.responseText);
             } catch (e) {
-                console.log(e);
-                location.href = 'index.html';
+
+                location.href = '#/';
             }
             this.processQuizzes();
+        } else{
+            location.href = '#/';
         }
     }
 
@@ -60,7 +65,8 @@ export class Choice {
     chooseQuiz(element) {
         const dataId = element.getAttribute('data-id')
         if (dataId) {
-            location.href = 'test.html' + location.search + '&id=' + dataId;
+            location.href = '#/test?name' + this.routeParams.name + '&lastName=' + this.routeParams.lastName +
+                '&email=' + this.routeParams.email + '&id=' + dataId;
         }
 
     }
