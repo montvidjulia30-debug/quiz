@@ -2,6 +2,7 @@ import {Form} from "./components/form.js";
 import {Choice} from "./components/choice.js";
 import {Test} from "./components/test.js";
 import {Result} from "./components/result.js";
+import {CorrectAnswers} from "./components/correct-answers.js";
 
 export class Router {
     constructor() {
@@ -57,6 +58,16 @@ export class Router {
                 load: () => {
                     new Result();
 
+                }
+            },
+
+            {
+                route: '#/correct-answers',
+                title: 'Правильные ответы',
+                template: 'templates/correct-answers.html',
+                styles: 'styles/correct-answers.css',
+                load: () => {
+                    new CorrectAnswers();
                 }
             },
         ]
