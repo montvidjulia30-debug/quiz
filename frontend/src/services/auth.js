@@ -23,11 +23,12 @@ export class Auth{
                 if (result && !result.error) {
                     this.setTokens(result.accessToken, result.refreshToken);
                     return true;
-
+                }
             }
         }
+
         this.removeTokens();
-        location.href ='#/';
+        location.href = '#/';
         return false;
     }
 
@@ -82,5 +83,5 @@ export class Auth{
         }
 
 
-    }
+
 }

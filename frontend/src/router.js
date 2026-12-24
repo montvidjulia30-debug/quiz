@@ -112,7 +112,7 @@ export class Router {
            return;
        }
 
-       this.conntentElement.innerHTML =
+       this.contentElement.innerHTML =
            await fetch(newRoute.template).then(response => response.text());
 
        this.stylesElement.setAttribute('href', newRoute.styles);

@@ -1,7 +1,7 @@
 import {Auth} from "./auth.js";
 
 export class CustomHttp {
-    static async request(url, method: string = "GET", body: null = null) {
+    static async request(url, method  = "GET", body = null) {
         const params = {
             method: method,
             headers: {
@@ -11,7 +11,7 @@ export class CustomHttp {
         };
         let token = localStorage.getItem(Auth.accessTokenKey);
         if(token){
-            params.headers{'x-access-token'} = token;
+            params.headers['x-access-token'] = token;
         }
 
         if (body) {

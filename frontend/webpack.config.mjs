@@ -27,6 +27,10 @@ export default {
     },
 
     mode: "development",
+    devServer: {
+        port: 8080,
+        open: true,
+    },
     plugins: [
         new HtmlWebpackPlugin({
             template: "./index.html"
