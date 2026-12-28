@@ -101,41 +101,40 @@ export class Form {
         return isValid;
     }
 
+
     async processForm() {
         if (this.validateForm()) {
             const email = this.fields.find(item => item.name === 'email').element.value;
             const password = this.fields.find(item => item.name === 'password').element.value;
 
-
-
             if (this.page === 'signup') {
                 try {
                     const result = await CustomHttp.request(config.host + '/signup', 'POST', {
-                            name: this.fields.find(item => item.name === 'name').element.value,
-                            lastName: this.fields.find(item => item.name === 'lastName').element.value,
-                            email: email,
-                            password: password,
-                        }
-                    );
+                        name: this.fields.find(item => item.name === 'name').element.value,
+                        lastName: this.fields.find(item => item.name === 'lastName').element.value,
+                        email: email,
+                        password: password,
+                    });
 
                     if (result) {
                         if (result.error || !result.user) {
                             throw new Error(result.message);
                         }
                     }
+
                     location.href = '#/choice';
 
                 } catch (error) {
                     return console.log(error);
                 }
+            }
 
-
+            if (this.page === 'login') {
                 try {
-                    const result = await CustomHttp.request(config.host + 'login', 'POST', {
+                    const result = await CustomHttp.request(config.host + '/login', 'POST', {
                         email: email,
                         password: password,
-                        }
-                    );
+                    });
 
                     if (result) {
                         if (result.error || !result.accessToken || !result.refreshToken || !result.fullName || !result.userId) {
@@ -143,11 +142,11 @@ export class Form {
                         }
                     }
 
-                    Auth.setTokens(accessToken, refreshToken);
+                    Auth.setTokens(result.accessToken, result.refreshToken);
                     Auth.setUserInfo({
                         fullName: result.fullName,
                         userId: result.userId,
-                    })
+                    });
 
                     location.href = '#/choice';
 
@@ -157,4 +156,5 @@ export class Form {
             }
         }
     }
+
 }
