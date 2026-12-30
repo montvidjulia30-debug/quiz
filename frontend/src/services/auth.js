@@ -43,31 +43,34 @@ export class Auth{
             localStorage.removeItem(this.refreshTokenKey);
         }
 
-        static async logout(){
-            const refreshToken = localStorage.getItem(this.refreshTokenKey);
-            if (refreshToken) {
-                const response = await fetch(config.host + '/logout', {
-                    method: 'POST',
-                    headers: {
-                        'Content-type': 'application/json',
-                        'Accept': 'application/json',
-                    },
-                    body: JSON.stringify({refreshToken: refreshToken})
-                });
+    static async logout() {
+        const refreshToken = localStorage.getItem(this.refreshTokenKey);
 
-                if (response && response.status === 200) {
-                    const result = await response.json();
-                    if (result && !result.error) {
-                        Auth.removeTokens();
-                        localStorage.removeItem(Auth.userInfoKey);
-                        return true;
-                    }
+        localStorage.removeItem('userEmail');
+        localStorage.removeItem(Auth.userInfoKey);
+        Auth.removeTokens();
 
+        if (refreshToken) {
+            const response = await fetch(config.host + '/logout', {
+                method: 'POST',
+                headers: {
+                    'Content-type': 'application/json',
+                    'Accept': 'application/json',
+                },
+                body: JSON.stringify({refreshToken: refreshToken})
+            });
 
-                    }
+            if (response && response.status === 200) {
+                const result = await response.json();
+
+                if (result && !result.error) {
+                    return true;
                 }
-
+            }
         }
+
+        return false;
+    }
 
 
         static setUserInfo(info) {

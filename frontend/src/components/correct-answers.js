@@ -7,8 +7,7 @@ export class CorrectAnswers {
 
     constructor() {
         this.quiz = null;
-        this.rightAnswers = null;
-        this.userResult = null;
+       this.userResult = null;
         this.questionsContainer = null;
 
         const routeParams = UrlManager.getQueryParams();
@@ -22,6 +21,7 @@ export class CorrectAnswers {
             location.href = '#/choice';
             return;
         }
+        document.getElementById('user-email').innerText = localStorage.getItem('userEmail');
 
         this.questionsContainer = document.createElement('div');
         this.questionsContainer.id = 'questions';
@@ -49,6 +49,7 @@ export class CorrectAnswers {
                 console.log('request result', result);
 
                 this.quiz = result.test;
+                document.getElementById('test-title').innerText = this.quiz.name;
                 console.log(this.quiz);
                 this.showQuestions();
             }
