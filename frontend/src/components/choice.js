@@ -34,7 +34,7 @@ export class Choice {
         if (userInfo) {
             try {
                 const result = await CustomHttp.request(
-                    config.host + '/tests/result?userId=' + userInfo.userId
+                    config.host + '/tests/results?userId=' + userInfo.userId
                 );
                 if (result) {
                     if (result.error) {

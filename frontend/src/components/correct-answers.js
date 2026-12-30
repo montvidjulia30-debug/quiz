@@ -1,4 +1,7 @@
 import {UrlManager} from "../utils/url-manager.js";
+import {Auth} from "../services/auth.js";
+import {CustomHttp} from "../services/custom-http.js";
+import config from "../../config/config.js";
 
 export class CorrectAnswers {
 
@@ -10,41 +13,44 @@ export class CorrectAnswers {
 
         const routeParams = UrlManager.getQueryParams();
         const id = routeParams.id;
+        const userInfo = Auth.getUserInfo();
+        if (!userInfo) {
+            location.href = '#/login';
+            return;
+        }
+        if (!id) {
+            location.href = '#/choice';
+            return;
+        }
 
         this.questionsContainer = document.createElement('div');
         this.questionsContainer.id = 'questions';
-        document.querySelector('.main .container').appendChild(this.questionsContainer);
+        console.log(document.querySelector('.main .container'));
+        console.log(document.getElementById('content').innerHTML);
+        console.log(document.querySelector('.main .container'));
 
+        this.loadResult(id, userInfo);
 
-        const xhr = new XMLHttpRequest();
-        xhr.open('GET', 'https://testologia.ru/get-quiz?id=' + id, false);
-        xhr.send();
+    }
 
-        console.log('id:', id, 'status:', xhr.status, 'response:', xhr.responseText);
+    async loadResult(id, userInfo) {
+        try {
+            const result = await CustomHttp.request(
+                config.host + '/tests/' + id + '/result/details?userId=' + userInfo.userId
+            );
 
-        if (xhr.status === 200 && xhr.responseText) {
-            try {
-                this.quiz = JSON.parse(xhr.responseText);
-            } catch (e) {
-                location.href = '#/';
-                return;
+            if (result) {
+                if (result.error) {
+                    throw new Error(result.error);
+                }
+                this.quiz = result;
+                console.log(this.quiz);
+                this.showQuestions();
             }
-
-
-            const rightAnswersXhr = new XMLHttpRequest();
-            rightAnswersXhr.open('GET', 'https://testologia.ru/get-quiz-right?id=' + id, false);
-            rightAnswersXhr.send();
-
-            if (rightAnswersXhr.status === 200 && rightAnswersXhr.responseText) {
-                this.rightAnswers = JSON.parse(rightAnswersXhr.responseText);
-
-            }
-            this.userResult = JSON.parse(localStorage.getItem('userResult'));
-
-            this.showQuestions();
-        } else {
-            location.href = '#/';
+        } catch (error) {
+            console.log(error);
         }
+
     }
 
 

@@ -21,7 +21,7 @@ export class Form {
                 name: 'email',
                 id: 'email',
                 element: null,
-                regex: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+                regex: /^[a-zA-Z0-9._%+!-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
                 valid: false,
             },
 
@@ -122,7 +122,7 @@ export class Form {
                         }
                     }
 
-                    location.href = '#/choice';
+                    location.href = '#/login';
 
                 } catch (error) {
                     return console.log(error);
@@ -142,7 +142,9 @@ export class Form {
                         }
                     }
 
+
                     Auth.setTokens(result.accessToken, result.refreshToken);
+                    localStorage.setItem('userEmail', email);
                     Auth.setUserInfo({
                         fullName: result.fullName,
                         userId: result.userId,

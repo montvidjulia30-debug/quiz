@@ -1,4 +1,7 @@
 import {UrlManager} from "../utils/url-manager.js";
+import {Auth} from "../services/auth.js";
+import config from "../../config/config.js";
+import {CustomHttp} from "../services/custom-http.js";
 
 export class Result {
     constructor() {
@@ -25,6 +28,7 @@ export class Result {
                     }
 
                     document.getElementById('result-score').innerText = result.score + '/' + result.total;
+                    document.getElementById('correct-answers').href ='#/correct-answers?id=' + this.routeParams.id;
                     return;
 
 

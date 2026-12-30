@@ -16,7 +16,7 @@ export class Test {
         this.currentQuestionIndex = 1;
         this.userResult = []
         this.routeParams = UrlManager.getQueryParams();
-        UrlManager.checkUserData(this.routeParams);
+        //UrlManager.checkUserData(this.routeParams);//
         this.init();
 
     }
