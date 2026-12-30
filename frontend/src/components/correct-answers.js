@@ -25,7 +25,9 @@ export class CorrectAnswers {
 
         this.questionsContainer = document.createElement('div');
         this.questionsContainer.id = 'questions';
-        console.log(document.querySelector('.main .container'));
+        document.querySelector('.main .container').appendChild(this.questionsContainer);
+
+
         console.log(document.getElementById('content').innerHTML);
         console.log(document.querySelector('.main .container'));
 
@@ -43,7 +45,10 @@ export class CorrectAnswers {
                 if (result.error) {
                     throw new Error(result.error);
                 }
-                this.quiz = result;
+
+                console.log('request result', result);
+
+                this.quiz = result.test;
                 console.log(this.quiz);
                 this.showQuestions();
             }
@@ -67,8 +72,7 @@ export class CorrectAnswers {
             const optionsElement = document.createElement('div');
             optionsElement.className = 'test-question-options';
 
-            const chosenOption = this.userResult.find(item => item.questionId === question.id);
-            const correctAnswerId = this.rightAnswers[index];
+
 
 
             question.answers.forEach(answer => {
@@ -83,14 +87,12 @@ export class CorrectAnswers {
                 inputElement.name = 'question-' + question.id;
                 inputElement.disabled = true;
 
-                if (chosenOption && chosenOption.chosenAnswerId === answer.id) {
+                if (answer.correct === true) {
                     inputElement.checked = true;
-
-                    if (chosenOption.chosenAnswerId === correctAnswerId) {
-                        optionElement.classList.add('correct');
-                    } else {
-                        optionElement.classList.add('incorrect');
-                    }
+                    optionElement.classList.add('correct');
+                } else if (answer.correct === false) {
+                    inputElement.checked = true;
+                    optionElement.classList.add('incorrect');
                 }
 
                 const labelElement = document.createElement('label');
